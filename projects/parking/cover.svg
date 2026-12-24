@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Smart parking slots">
+  <rect width="640" height="280" fill="#121218"/>
+  <rect x="48" y="46" width="160" height="188" rx="16" fill="#1c1c24" stroke="#50e3c2" stroke-opacity="0.55"/>
+  <rect x="240" y="46" width="160" height="188" rx="16" fill="#1c1c24" stroke="#ff6b6b" stroke-opacity="0.55"/>
+  <rect x="432" y="46" width="160" height="188" rx="16" fill="#1c1c24" stroke="#50e3c2" stroke-opacity="0.55"/>
+  <circle cx="128" cy="92" r="10" fill="#50e3c2"/>
+  <circle cx="320" cy="92" r="10" fill="#ff6b6b"/>
+  <circle cx="512" cy="92" r="10" fill="#50e3c2"/>
+  <text x="128" y="168" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="22">Free</text>
+  <text x="320" y="168" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="22">Taken</text>
+  <text x="512" y="168" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="22">Free</text>
+</svg>

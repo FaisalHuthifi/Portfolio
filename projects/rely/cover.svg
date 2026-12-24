@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Rely ticket flow from SLA to resolved or escalated">
+  <rect width="640" height="280" fill="#121218"/>
+  <rect x="28" y="78" width="150" height="124" rx="16" fill="#1c1c24" stroke="#cec6b3" stroke-opacity="0.35"/>
+  <rect x="245" y="78" width="150" height="124" rx="16" fill="#1c1c24" stroke="#4a90e2" stroke-opacity="0.7"/>
+  <rect x="462" y="42" width="150" height="88" rx="16" fill="#1c1c24" stroke="#50e3c2" stroke-opacity="0.7"/>
+  <rect x="462" y="150" width="150" height="88" rx="16" fill="#1c1c24" stroke="#ff6b6b" stroke-opacity="0.7"/>
+  <text x="103" y="148" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="24">Ticket</text>
+  <text x="320" y="148" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="24">4h SLA</text>
+  <text x="537" y="94" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="22">Resolved</text>
+  <text x="537" y="202" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="22">Escalated</text>
+  <path d="M186 140h50" stroke="#cec6b3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M226 130l14 10-14 10" fill="none" stroke="#cec6b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M403 140h28" stroke="#cec6b3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M431 140c18 0 18-54 28-54" fill="none" stroke="#50e3c2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M431 140c18 0 18 54 28 54" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
+</svg>

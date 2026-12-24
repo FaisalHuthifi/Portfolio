@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Oops keyboard layout fixer">
+  <rect width="640" height="280" fill="#121218"/>
+  <rect x="36" y="48" width="250" height="184" rx="18" fill="#1c1c24" stroke="#cec6b3" stroke-opacity="0.28"/>
+  <rect x="354" y="48" width="250" height="184" rx="18" fill="#1c1c24" stroke="#cec6b3" stroke-opacity="0.28"/>
+  <text x="161" y="118" text-anchor="middle" direction="rtl" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="42">خخحس</text>
+  <text x="161" y="168" text-anchor="middle" fill="#cec6b3" font-family="Segoe UI, Tahoma, sans-serif" font-size="18">Arabic layout</text>
+  <text x="479" y="118" text-anchor="middle" fill="#f3efe6" font-family="Segoe UI, Tahoma, sans-serif" font-size="42">oops</text>
+  <text x="479" y="168" text-anchor="middle" fill="#cec6b3" font-family="Segoe UI, Tahoma, sans-serif" font-size="18">English text</text>
+  <path d="M304 140h32" stroke="#cec6b3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M326 130l14 10-14 10" fill="none" stroke="#cec6b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
