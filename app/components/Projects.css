@@ -1,7 +1,7 @@
 .projects-section {
   padding: 2rem;
   margin: 2rem 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(10, 10, 15, 0.72);
   backdrop-filter: blur(10px);
   border-radius: 30px;
 }
@@ -81,11 +81,48 @@
   border-radius: 20px;
 }
 
+.project-image--cover {
+  height: 160px;
+}
+
+.project-image--cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.project-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #cec6b3;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.project-github:hover {
+  text-decoration: underline;
+}
+
 .project-title {
   font-size: 1.5rem;
   color: #cec6b3;
-  margin-bottom: 1rem;
+  margin-bottom: 0.35rem;
   font-family: 'Playfair Display', serif;
+}
+
+.project-subtitle {
+  color: #cec6b3;
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.project-meta {
+  color: #d1d1d1;
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  opacity: 0.9;
 }
 
 .project-description {
@@ -325,6 +362,13 @@
   object-fit: contain;
 }
 
+.project-modal-icon[src$='.svg'] {
+  width: 148px;
+  height: 72px;
+  object-fit: cover;
+  background: #121218;
+}
+
 .project-modal-title {
   font-size: 2rem;
   color: #cec6b3;
@@ -420,6 +464,11 @@
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .project-card {
+    min-width: 0;
   }
 
   .section-title {

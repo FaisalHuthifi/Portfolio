@@ -5,7 +5,7 @@
 :root {
   --primary-color: #cec6b3;
   --text-color: #d1d1d1;
-  --background-color: #000000;
+  --background-color: #0a0a0f;
   --card-background: rgba(255, 255, 255, 0.05);
   --transition-speed: 0.3s;
 }
@@ -31,95 +31,27 @@ body {
 .app {
   min-height: 100vh;
   position: relative;
-}
-
-.aurora-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: -1;
-  background: #000;
-}
-
-.aurora {
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  top: -50%;
-  left: -50%;
-  background: radial-gradient(
-    circle at center,
-    rgba(93, 103, 79, 0.4) 0%,
-    rgba(164, 137, 110, 0.3) 25%,
-    rgba(33, 52, 85, 0.2) 50%,
-    transparent 70%
-  );
-  animation: aurora 20s ease-in-out infinite;
-  transform-origin: center;
-}
-
-.aurora::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(
-    circle at center,
-    rgba(164, 137, 110, 0.4) 0%,
-    rgba(33, 52, 85, 0.3) 25%,
-    rgba(93, 103, 79, 0.2) 50%,
-    transparent 70%
-  );
-  animation: aurora 15s ease-in-out infinite reverse;
-  transform-origin: center;
-}
-
-.aurora::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(
-    circle at center,
-    rgba(33, 52, 85, 0.4) 0%,
-    rgba(93, 103, 79, 0.3) 25%,
-    rgba(164, 137, 110, 0.2) 50%,
-    transparent 70%
-  );
-  animation: aurora 25s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes aurora {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.2);
-  }
-  100% {
-    transform: rotate(360deg) scale(1);
-  }
+  background: #0a0a0f;
 }
 
 .nav-wrapper {
   position: fixed;
   top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
   z-index: 100;
   width: 100%;
   display: flex;
   justify-content: center;
-  padding: 0 20px;
+  padding: 0 16px;
 }
 
 .nav-content {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
+  max-width: 100%;
   background: rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
   padding: 0.5rem;
@@ -176,9 +108,10 @@ body {
 .main-content {
   position: relative;
   z-index: 1;
-  padding: 80px 20px 20px;
+  padding: 0 20px 20px;
   max-width: 1200px;
   margin: 0 auto;
+  background: transparent;
 }
 
 .main-content section[id],
@@ -186,67 +119,75 @@ body {
   scroll-margin-top: 120px;
 }
 
-.loading-screen {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.loading-content {
+.site-footer {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem 20px 2.5rem;
   text-align: center;
+  color: #cec6b3;
 }
 
-.loading-spinner {
-  width: 50px;
-  height: 50px;
-  border: 3px solid var(--primary-color);
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto 1rem;
+.site-footer p {
+  margin: 0 0 0.4rem;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.site-footer a {
+  color: #cec6b3;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .nav-wrapper {
+    top: 10px;
+    padding: 0 8px;
+  }
+
   .nav-content {
-    flex-wrap: wrap;
-    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    gap: 0.3rem;
+    padding: 0.35rem;
+    border-radius: 22px;
   }
 
   .nav-button {
-    font-size: 0.9rem;
-    padding: 0.4rem 0.8rem;
+    font-size: 0.78rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .nav-divider {
+    display: none;
   }
 
   .main-content {
-    padding: 100px 15px 15px;
+    padding: 8px 12px 15px;
+    width: 100%;
+  }
+
+  .about-section,
+  .skills-section,
+  .experience-section,
+  .certifications-section,
+  .projects-section,
+  .contact-section {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 20px;
   }
 }
 
 @media (max-width: 480px) {
   .nav-wrapper {
-    top: 10px;
+    top: 8px;
   }
 
   .nav-content {
-    padding: 0.3rem;
+    padding: 0.28rem;
   }
 
   .nav-button {
-    font-size: 0.8rem;
-    padding: 0.3rem 0.6rem;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.45rem;
   }
 }

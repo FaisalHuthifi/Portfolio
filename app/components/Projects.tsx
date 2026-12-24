@@ -8,10 +8,16 @@ interface Project {
   features: string[];
   technologies: string[];
   recognition?: string;
+  subtitle?: string;
+  meta?: string;
   image?: string;
+  imageAlt?: string;
   video?: string;
+  videoLabel?: string;
   presentation?: string;
+  github?: string;
   detailIntro?: string;
+  contributions?: string[];
   example?: { intent: string; before: string; after: string }[];
   slug?: string;
   aliases?: string[];
@@ -24,7 +30,38 @@ const LOCI_ICON = `${asset('projects/loci/ci.png')}?v=2`;
 
 const projects: Project[] = [
   {
+    title: 'Rely',
+    subtitle: 'Internal Support Escalation Platform',
+    meta: 'SDA Cloud Computing Bootcamp · Team NEX · Cloud & DevOps Engineer',
+    description:
+      'An IT ticketing platform that tracks support requests against a 4-hour SLA and automatically escalates unresolved ones.',
+    detailIntro:
+      'SDA Cloud Computing Bootcamp · Team NEX · Cloud & DevOps Engineer. Rely tracks support requests against a 4-hour SLA and automatically escalates unresolved ones.',
+    features: [
+      'Ticket submission, team assignment and notifications',
+      'SLA monitoring with automatic Gmail escalation',
+      'Live ticket status dashboard',
+    ],
+    contributions: [
+      'Orchestrated services with Docker Compose',
+      'Integrated PostgreSQL with network isolation',
+      'Wrote deployment and health-check scripts',
+      'Tested data persistence and recovery',
+      'Planned Azure infrastructure with Terraform',
+    ],
+    technologies: ['Azure', 'Terraform', 'Docker', 'Docker Compose', 'PostgreSQL', 'n8n', 'Linux'],
+    image: asset('projects/rely/cover.svg'),
+    imageAlt: 'Rely flow from ticket to 4-hour SLA, then resolved or escalated',
+    video: asset('projects/rely/demo.mp4'),
+    videoLabel: 'Demo video',
+    presentation: asset('projects/rely/Rely.pdf'),
+    slug: 'rely',
+    aliases: ['nexflow', 'nex'],
+  },
+  {
     title: 'Loci',
+    subtitle: 'Photos with map QR codes',
+    videoLabel: 'App demo',
     description:
       'A cross-platform mobile app that captures photos with GPS, overlays place and time on each shot, and embeds a scannable Google Maps QR code.',
     detailIntro:
@@ -47,6 +84,7 @@ const projects: Project[] = [
       'react-native-maps',
     ],
     image: LOCI_ICON,
+    imageAlt: 'Loci app icon',
     video: asset('projects/loci/appvideo.mp4'),
     presentation: asset('projects/loci/Loci.pdf'),
     slug: 'loci',
@@ -68,13 +106,16 @@ const projects: Project[] = [
       'Runs fully offline with no installer',
     ],
     technologies: ['C#', '.NET 8', 'WPF', 'Windows Forms', 'Win32', 'UI Automation'],
+    image: asset('projects/oops/cover.svg'),
+    imageAlt: 'Oops converts mistyped Arabic and English keyboard text',
+    github: 'https://github.com/FaisalHuthifi/Oops',
     slug: 'oops',
     aliases: ['keyfix'],
   },
   {
-    title: 'Smart Parking System',
+    title: 'Instant Find Smart Parking System',
     description:
-      'A hardware-based solution designed to automate and optimize the process of vehicle parking. The system detects available parking slots using ultrasonic sensors and provides real-time feedback to drivers through visual indicators.',
+      'Built an Arduino parking project with ultrasonic sensors and real-time availability indicators.',
     features: [
       'Detects car presence using ultrasonic sensors',
       'LED indicators display available/occupied slots',
@@ -89,18 +130,10 @@ const projects: Project[] = [
       'Breadboard & jumper wires',
       'C++ (Arduino IDE)',
     ],
-    recognition: 'Awarded 2nd Best Senior Project at University of Jeddah',
-  },
-  {
-    title: 'Portfolio Website',
-    description:
-      'A modern, responsive portfolio website showcasing my skills, projects, and experience. Built with React and TypeScript for optimal performance and maintainability.',
-    features: [
-      'Responsive design for all devices',
-      'Modern UI/UX with smooth animations',
-      'Optimized performance',
-    ],
-    technologies: ['React', 'TypeScript', 'CSS', 'HTML', 'Vite'],
+    image: asset('projects/parking/cover.svg'),
+    imageAlt: 'Smart parking slots showing free and taken spaces',
+    recognition: 'Won 2nd place at the University of Jeddah Digital Innovation and Entrepreneurship Forum 2024',
+    slug: 'parking',
   },
 ];
 
@@ -145,14 +178,19 @@ function ProjectDetailModal({
           </button>
 
           <header className="project-modal-header">
-            {project.image && (
+            {project.image && !project.image.endsWith('.svg') && (
               <img className="project-modal-icon" src={project.image} alt="" />
             )}
             <div>
               <h3 id="project-modal-title" className="project-modal-title">
                 {project.title}
               </h3>
-              <p className="project-modal-subtitle">Photos with map QR codes</p>
+              {project.subtitle && (
+                <p className="project-modal-subtitle">{project.subtitle}</p>
+              )}
+              {project.meta && (
+                <p className="project-modal-subtitle">{project.meta}</p>
+              )}
             </div>
           </header>
 
@@ -169,6 +207,17 @@ function ProjectDetailModal({
             </ul>
           </div>
 
+          {project.contributions && (
+            <div className="project-modal-features">
+              <h4>My contributions</h4>
+              <ul>
+                {project.contributions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="project-modal-tech">
             {project.technologies.map((tech, idx) => (
               <span key={`${tech}-${idx}`} className="tech-tag">
@@ -180,7 +229,7 @@ function ProjectDetailModal({
           {project.video && (
             <section className="project-modal-section">
               <h4>
-                <i className="fas fa-play-circle" aria-hidden /> App demo
+                <i className="fas fa-play-circle" aria-hidden /> {project.videoLabel ?? 'Demo video'}
               </h4>
               <video
                 className="project-modal-video"
@@ -199,11 +248,6 @@ function ProjectDetailModal({
               <h4>
                 <i className="fas fa-file-pdf" aria-hidden /> Presentation
               </h4>
-              <iframe
-                className="project-modal-pdf"
-                src={project.presentation}
-                title={`${project.title} presentation`}
-              />
               <a
                 className="project-modal-pdf-link"
                 href={project.presentation}
@@ -275,7 +319,7 @@ const Projects: React.FC<{
       <div className="projects-container">
         <h2 className="section-title">Projects</h2>
         <div className="projects-grid">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <div
               key={project.slug ?? project.title}
               id={project.slug ? `project-${project.slug}` : undefined}
@@ -291,11 +335,17 @@ const Projects: React.FC<{
               }}
             >
               {project.image && (
-                <div className="project-image">
-                  <img src={project.image} alt={`${project.title} app icon`} />
+                <div className={`project-image${project.image.endsWith('.svg') ? ' project-image--cover' : ''}`}>
+                  <img src={project.image} alt={project.imageAlt ?? `${project.title} preview`} loading="lazy" />
                 </div>
               )}
               <h3 className="project-title">{project.title}</h3>
+              {project.subtitle && (
+                <p className="project-subtitle">{project.subtitle}</p>
+              )}
+              {project.meta && (
+                <p className="project-meta">{project.meta}</p>
+              )}
               <p className="project-description">{project.description}</p>
 
               {project.example && (
@@ -336,6 +386,17 @@ const Projects: React.FC<{
                 </ul>
               </div>
 
+              {project.contributions && (
+                <div className="project-features">
+                  <h4>My contributions</h4>
+                  <ul>
+                    {project.contributions.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="project-tech">
                 {project.technologies.map((tech, idx) => (
                   <span key={`${tech}-${idx}`} className="tech-tag">
@@ -343,6 +404,18 @@ const Projects: React.FC<{
                   </span>
                 ))}
               </div>
+
+              {project.github && (
+                <a
+                  className="project-github"
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <i className="fab fa-github" aria-hidden /> View on GitHub
+                </a>
+              )}
 
               {project.recognition && (
                 <div className="project-recognition">

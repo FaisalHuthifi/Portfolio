@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Aurora from "./components/Aurora";
+import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
@@ -12,10 +11,10 @@ import "./app.css";
 
 const SECTIONS = [
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "certifications", label: "Certifications" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -82,19 +81,15 @@ function scrollToTarget(section: NavTarget, projectSlug: string | undefined, smo
   if (!smooth) root.style.scrollBehavior = previous;
 }
 
+const CV_HREF = `${import.meta.env.BASE_URL}Faisal Alhuthifii CV.pdf`;
+
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
   const location = useLocation();
   const navigate = useNavigate();
   const sourceRef = useRef<"click" | "spy" | "pop">("pop");
   const suppressRef = useRef(false);
   const pinRef = useRef<number | null>(null);
   const firstLoadRef = useRef(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
 
   const parsed = parseLocation(location.pathname);
   const activeSection = parsed.unknown ? "home" : parsed.section;
@@ -128,8 +123,6 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (isLoading) return;
-
     const current = parseLocation(location.pathname);
     if (current.unknown) {
       sourceRef.current = "pop";
@@ -150,11 +143,9 @@ export default function App() {
     firstLoadRef.current = false;
     scrollToTarget(current.section, current.projectSlug, smooth);
     holdSpy(smooth);
-  }, [isLoading, location.pathname, navigate]);
+  }, [location.pathname, navigate]);
 
   useEffect(() => {
-    if (isLoading) return;
-
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -180,7 +171,7 @@ export default function App() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [isLoading, location.pathname, navigate]);
+  }, [location.pathname, navigate]);
 
   const openProject = (slug: string) => {
     const path = pathFor("projects", slug);
@@ -198,51 +189,31 @@ export default function App() {
     if (location.pathname !== "/projects") navigate("/projects", { replace: true });
   };
 
-  if (isLoading) {
-    return (
-      <div className="loading-screen">
-        <div className="loading-content">
-          <div className="loading-spinner"></div>
-          <h1>Loading Portfolio...</h1>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="app">
-      <Aurora
-        colorStops={["#5D674F", "#A4896E", "#213455"]}
-        amplitude={2.0}
-        blend={0.8}
-      />
       <nav className="nav-wrapper">
         <div className="nav-content">
-          <motion.button
+          <button
             type="button"
             className={`nav-button ${activeSection === "home" ? "active" : ""}`}
             onClick={() => handleSectionChange("home")}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
           >
             Home
-          </motion.button>
+          </button>
           {SECTIONS.map((section) => (
-            <motion.button
+            <button
               key={section.id}
               type="button"
               className={`nav-button ${activeSection === section.id ? "active" : ""}`}
               onClick={() => handleSectionChange(section.id)}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
               aria-current={activeSection === section.id ? "true" : undefined}
             >
               {section.label}
-            </motion.button>
+            </button>
           ))}
           <span className="nav-divider" aria-hidden="true"></span>
           <a
-            href="/Portfolio/Faisal Alhuthifii CV.pdf"
+            href={CV_HREF}
             className="nav-button nav-resume"
             download="Faisal_Alhuthifii_CV.pdf"
             target="_blank"
@@ -256,24 +227,27 @@ export default function App() {
         </div>
       </nav>
 
+      <Hero onViewProjects={() => handleSectionChange("projects")} />
+
       <main className="main-content">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <About />
-          <Skills />
-          <Experience />
-          <Certifications />
-          <Projects
-            projectSlug={parsed.section === "projects" ? parsed.projectSlug : null}
-            onOpenProject={openProject}
-            onCloseProject={closeProject}
-          />
-          <Contact />
-        </motion.div>
+        <About />
+        <Projects
+          projectSlug={parsed.section === "projects" ? parsed.projectSlug : null}
+          onOpenProject={openProject}
+          onCloseProject={closeProject}
+        />
+        <Experience />
+        <Skills />
+        <Certifications />
+        <Contact />
       </main>
+
+      <footer className="site-footer">
+        <p>Faisal AlHuthifi · Jeddah</p>
+        <a href="https://github.com/FaisalHuthifi/Portfolio" target="_blank" rel="noopener noreferrer">
+          Portfolio source on GitHub
+        </a>
+      </footer>
     </div>
   );
 }

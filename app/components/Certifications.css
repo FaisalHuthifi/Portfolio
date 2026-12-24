@@ -1,7 +1,7 @@
 .certifications-section {
   padding: 2rem;
   margin: 2rem 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(10, 10, 15, 0.72);
   backdrop-filter: blur(10px);
   border-radius: 30px;
 }
@@ -60,6 +60,26 @@
   font-style: italic;
 }
 
+.certification-item--featured {
+  border-color: rgba(206, 198, 179, 0.35);
+}
+
+.certifications-more {
+  display: block;
+  margin: 1.25rem auto 0;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(206, 198, 179, 0.28);
+  background: rgba(206, 198, 179, 0.12);
+  color: #cec6b3;
+  font-family: "Playfair Display", serif;
+  cursor: pointer;
+}
+
+.certifications-list--more {
+  margin-top: 1.25rem;
+}
+
 @media (max-width: 768px) {
   .section-title {
     font-size: 2rem;
@@ -74,6 +94,8 @@
     font-size: 1.1rem;
   }
   .certification-meta {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
     font-size: 1rem;
   }
 } 

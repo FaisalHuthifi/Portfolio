@@ -1,7 +1,7 @@
 .contact-section {
   padding: 2rem;
   margin: 2rem 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(10, 10, 15, 0.72);
   backdrop-filter: blur(10px);
   border-radius: 30px;
 }
@@ -101,6 +101,10 @@
   font-family: 'Playfair Display', serif;
 }
 
+.contact-email {
+  user-select: all;
+}
+
 .social-links {
   display: flex;
   gap: 1.5rem;
@@ -190,7 +194,7 @@
 
 @media (max-width: 768px) {
   .contact-content {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .contact-section {

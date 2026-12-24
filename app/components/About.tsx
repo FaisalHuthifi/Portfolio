@@ -1,7 +1,5 @@
-import React from 'react';
-import './About.css';
-// @ts-ignore
-import emailjs from 'emailjs-com';
+import React from "react";
+import "./About.css";
 
 const About: React.FC = () => {
   return (
@@ -12,42 +10,55 @@ const About: React.FC = () => {
           <div className="about-text">
             <h3 className="about-greeting">Hi, I'm Faisal AlHuthifi</h3>
             <p>
-            IT graduate passionate about Cloud Computing, Networking, and Security. I love building smart solutions that make life easier. Whether it's improving cloud systems, securing networks,
-             or automating tasks, I enjoy creating efficient tech that solves real problems.
+              IT graduate passionate about Cloud Computing, Networking, and Security. I love building smart solutions that make life easier. Whether it's improving cloud systems, securing networks,
+              or automating tasks, I enjoy creating efficient tech that solves real problems.
             </p>
             <p>
-              When I'm not working on a project, I focus on evolving myself through self-learning. 
-              Whether it's diving into cloud computing, networking, or cybersecurity, I enjoy teaching myself 
+              When I'm not working on a project, I focus on evolving myself through self-learning.
+              Whether it's diving into cloud computing, networking, or cybersecurity, I enjoy teaching myself
               new skills and staying ahead in the tech world.
             </p>
             <div className="stats-container">
               <div className="stat-item">
-                <h4>3+</h4>
-                <p>Projects Completed</p>
+                <h4>AZ-900</h4>
+                <p>Azure Fundamentals</p>
               </div>
               <div className="stat-item">
-                <h4>1+</h4>
-                <p>Years Experience</p>
+                <h4>2nd</h4>
+                <p>Best Senior Project</p>
+              </div>
+              <div className="stat-item">
+                <h4>IELTS 5.5</h4>
+                <p>Academic English</p>
               </div>
             </div>
           </div>
           <div className="about-image">
             <div className="image-container">
-              {
-                <img src={`${import.meta.env.BASE_URL}Fai.png`} alt="About" />
-              }
-              <div className="image-placeholder">
-                <span>Your Photo</span>
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}Fai.jpg`}
+                alt="Faisal AlHuthifi"
+                width={800}
+                height={1029}
+              />
             </div>
           </div>
         </div>
         <div className="education-container">
-          <div className="education-date">Jan 2021 - Jan 2025</div>
+          <div className="education-date">2021 - 2025</div>
           <h4>Education</h4>
           <div className="education-item">
             <span className="education-school">University of Jeddah</span><br />
-            <span className="education-degree">Bachelor's degree, Information Technology | GPA: 4.1 / 5</span>
+            <span className="education-degree">Bachelor of Information Technology | GPA: 4.1 / 5.0</span>
+          </div>
+        </div>
+        <div className="education-container">
+          <h4>Languages</h4>
+          <div className="education-item">
+            <span className="education-school">Arabic</span>
+            <span className="education-degree"> · Native</span><br />
+            <span className="education-school">English</span>
+            <span className="education-degree"> · Proficient · IELTS Academic 5.5</span>
           </div>
         </div>
         <div className="expertise-areas">
@@ -69,4 +80,4 @@ const About: React.FC = () => {
   );
 };
 
-export default About; 
+export default About;

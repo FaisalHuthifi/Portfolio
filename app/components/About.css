@@ -1,9 +1,8 @@
 .about-section {
-  padding: 2rem;
-  margin: 2rem 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(10px);
-  border-radius: 30px;
+  padding: 0.5rem 2rem 2rem;
+  margin: 0 0 2rem;
+  background: transparent;
+  border-radius: 0;
 }
 
 .about-container {
@@ -13,7 +12,7 @@
 
 .section-title {
   font-size: 2.5rem;
-  margin-bottom: 50px;
+  margin-bottom: 28px;
   text-align: center;
   position: relative;
 }
@@ -58,8 +57,8 @@
 
 .stats-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
   margin: 2rem 0;
 }
 
@@ -76,7 +75,7 @@
 }
 
 .stat-item h4 {
-  font-size: 2.5rem;
+  font-size: 1.45rem;
   color: #cec6b3;
   margin-bottom: 0.5rem;
   font-family: 'Playfair Display', serif;
@@ -137,31 +136,41 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
-.image-placeholder {
+.image-container img {
   width: 100%;
   height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--text-color);
-  font-size: 1.2rem;
+  object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 768px) {
+  .about-section {
+    padding: 0.25rem 1rem 1.25rem;
+  }
+
   .about-content {
     grid-template-columns: 1fr;
   }
 
   .about-greeting {
-    font-size: 2rem;
+    font-size: 1.7rem;
   }
 
   .stats-container {
     grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .about-image {
+    order: -1;
   }
 
   .image-container {
-    max-width: 300px;
+    max-width: 220px;
+  }
+
+  .expertise-areas {
+    flex-direction: column;
   }
 }
 
@@ -214,8 +223,9 @@
     font-size: 1rem;
   }
   .education-date {
-    top: 1rem;
-    right: 1rem;
-    font-size: 1rem;
+    position: static;
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
   }
 } 

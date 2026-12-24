@@ -1,104 +1,93 @@
-import React from 'react';
-import './Certifications.css';
+import React, { useState } from "react";
+import "./Certifications.css";
 
-const certifications = [
+const featured = [
   {
-    name: 'Microsoft Certified: Azure Fundamentals',
-    issuer: 'Microsoft',
-    date: 'May 2025',
+    name: "Microsoft Certified: Azure Fundamentals (AZ-900)",
+    issuer: "Microsoft",
   },
   {
-    name: 'Introduction to Java',
-    issuer: 'LearnQuest',
-    date: '11/2021',
+    name: "IELTS Academic Overall Band 5.5",
+    issuer: "British Council",
+    date: "October 2025",
   },
   {
-    name: 'Computer Hardware and Software',
-    issuer: 'University of California, Irvine',
-    date: '05/2022',
-  },
-  {
-    name: 'Object-Oriented Programming Concepts',
-    issuer: 'LearnQuest',
-    date: '05/2022',
-  },
-  {
-    name: 'Database Management Essentials',
-    issuer: 'University of Colorado System',
-    date: '05/2023',
-  },
-  {
-    name: 'Fundamentals of Project Planning and Management',
-    issuer: 'University of Virginia',
-    date: '05/2023',
-  },
-  {
-    name: 'Initiating and Planning Projects',
-    issuer: 'University of California, Irvine',
-    date: '05/2023',
-  },
-  {
-    name: 'Introduction to Networking and Storage (with Honors)',
-    issuer: 'IBM',
-    date: '05/2023',
-  },
-  {
-    name: 'Software Development Processes and Methodologies',
-    issuer: 'University of Minnesota',
-    date: '02/2023',
-  },
-  {
-    name: 'Data Structures',
-    issuer: 'University of California San Diego',
-    date: '10/2022',
+    name: "Introduction to Networking and Storage with Honors",
+    issuer: "IBM",
   },
 ];
 
-// Helper to parse date strings like 'May 2025' or '05/2022' to a comparable Date object
-function parseCertDate(dateStr: string): Date {
-  // Try MM/YYYY
-  if (/^\d{2}\/\d{4}$/.test(dateStr)) {
-    const [month, year] = dateStr.split('/').map(Number);
-    return new Date(year, month - 1);
-  }
-  // Try Month YYYY
-  const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
-  const parts = dateStr.split(' ');
-  if (parts.length === 2) {
-    const monthIdx = monthNames.findIndex(m => m.startsWith(parts[0]));
-    const year = Number(parts[1]);
-    if (monthIdx !== -1 && !isNaN(year)) {
-      return new Date(year, monthIdx);
-    }
-  }
-  // Fallback: try Date.parse
-  return new Date(dateStr);
+const more = [
+  {
+    name: "Database Management Essentials",
+    issuer: "University of Colorado System",
+  },
+  {
+    name: "Data Structures",
+    issuer: "UC San Diego",
+  },
+  {
+    name: "Computer Hardware and Software",
+    issuer: "UC Irvine",
+  },
+  {
+    name: "Object-Oriented Programming Concepts",
+    issuer: "LearnQuest",
+  },
+  {
+    name: "Introduction to Java",
+    issuer: "LearnQuest",
+  },
+];
+
+function CertCard({
+  cert,
+  featuredCard = false,
+}: {
+  cert: { name: string; issuer: string; date?: string };
+  featuredCard?: boolean;
+}) {
+  return (
+    <div className={`certification-item${featuredCard ? " certification-item--featured" : ""}`}>
+      <h3 className="certification-name">{cert.name}</h3>
+      <div className="certification-meta">
+        <span className="certification-issuer">{cert.issuer}</span>
+        {cert.date && <span className="certification-date">{cert.date}</span>}
+      </div>
+    </div>
+  );
 }
 
-const sortedCerts = certifications.slice().sort((a, b) => parseCertDate(b.date).getTime() - parseCertDate(a.date).getTime());
-
 const Certifications: React.FC = () => {
+  const [showMore, setShowMore] = useState(false);
+
   return (
     <section className="certifications-section" id="certifications">
       <div className="certifications-container">
         <h2 className="section-title">Certifications</h2>
         <div className="certifications-list">
-          {sortedCerts.map((cert, idx) => (
-            <div key={idx} className="certification-item">
-              <h3 className="certification-name">{cert.name}</h3>
-              <div className="certification-meta">
-                <span className="certification-issuer">{cert.issuer}</span>
-                <span className="certification-date">{cert.date}</span>
-              </div>
-            </div>
+          {featured.map((cert) => (
+            <CertCard key={cert.name} cert={cert} featuredCard />
           ))}
         </div>
+        <button
+          type="button"
+          className="certifications-more"
+          onClick={() => setShowMore((open) => !open)}
+          aria-expanded={showMore}
+        >
+          {showMore ? "Hide more certificates" : "More certificates"}
+        </button>
+        {showMore && (
+          <div className="certifications-list certifications-list--more">
+            {more.map((cert) => (
+              <CertCard key={cert.name} cert={cert} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
 };
 
-export default Certifications; 
+export default Certifications;
