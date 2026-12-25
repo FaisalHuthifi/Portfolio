@@ -1,8 +1,9 @@
 .experience-section {
   padding: 2rem;
   margin: 2rem 0;
-  background: rgba(10, 10, 15, 0.72);
+  background: var(--panel-background);
   backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
   border-radius: 30px;
 }
 
@@ -25,16 +26,16 @@
 }
 
 .experience-item {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
   border-radius: 20px;
   padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(97, 220, 163, 0.14);
   transition: all 0.3s ease;
 }
 
 .experience-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(7, 9, 12, 0.52);
+  border-color: rgba(97, 220, 163, 0.32);
   transform: translateY(-5px);
 }
 

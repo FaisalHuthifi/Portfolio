@@ -4,9 +4,12 @@
 
 :root {
   --primary-color: #cec6b3;
+  --accent-color: #61dca3;
   --text-color: #d1d1d1;
-  --background-color: #0a0a0f;
+  --background-color: #07090c;
   --card-background: rgba(255, 255, 255, 0.05);
+  --panel-background: rgba(7, 9, 12, 0.46);
+  --panel-border: rgba(97, 220, 163, 0.16);
   --transition-speed: 0.3s;
 }
 
@@ -31,7 +34,24 @@ body {
 .app {
   min-height: 100vh;
   position: relative;
-  background: #0a0a0f;
+  background: transparent;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #07090c;
+}
+
+.page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(7, 9, 12, 0.12) 0%, rgba(7, 9, 12, 0.38) 100%),
+    linear-gradient(to bottom, rgba(7, 9, 12, 0.08), rgba(7, 9, 12, 0.28));
 }
 
 .nav-wrapper {
@@ -52,11 +72,12 @@ body {
   justify-content: center;
   gap: 1rem;
   max-width: 100%;
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
+  background: rgba(7, 9, 12, 0.58);
+  backdrop-filter: blur(14px);
   padding: 0.5rem;
   border-radius: 50px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(97, 220, 163, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .nav-button {
@@ -73,12 +94,13 @@ body {
 }
 
 .nav-button:hover {
-  background: rgba(74, 144, 226, 0.2);
+  background: rgba(97, 220, 163, 0.16);
+  color: #f5f1e6;
 }
 
 .nav-button.active {
-  background: #4a90e2;
-  color: white;
+  background: #61dca3;
+  color: #07110c;
 }
 
 .nav-divider {
@@ -92,17 +114,17 @@ body {
 }
 
 .nav-resume {
-  background: rgba(206, 198, 179, 0.12);
-  color: #cec6b3;
+  background: rgba(97, 220, 163, 0.1);
+  color: #d7efe4;
   font-weight: 600;
-  border: 1px solid rgba(206, 198, 179, 0.18);
+  border: 1px solid rgba(97, 220, 163, 0.35);
   transition: all 0.3s;
 }
 
 .nav-resume:hover {
-  background: #cec6b3;
-  color: #222;
-  border-color: #cec6b3;
+  background: #61dca3;
+  color: #07110c;
+  border-color: #61dca3;
 }
 
 .main-content {

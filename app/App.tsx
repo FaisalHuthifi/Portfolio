@@ -7,6 +7,7 @@ import Experience from "./components/Experience";
 import Certifications from "./components/Certifications";
 import Projects, { isProjectDetailSlug, projectAnchorId } from "./components/Projects";
 import Contact from "./components/Contact";
+import LetterGlitch from "./components/LetterGlitch.jsx";
 import "./app.css";
 
 const SECTIONS = [
@@ -191,6 +192,21 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="page-bg" aria-hidden="true">
+        <LetterGlitch
+          glitchColors={["#ffffff", "#61dca3"]}
+          glitchAmount={0.5}
+          speed={0.95}
+          flow={0.36}
+          clickEffect="tear"
+          fontSize={10}
+          spacing={0.5}
+          density={0.59}
+          baseOpacity={0.35}
+          centerFade={0.35}
+          cursorRadius={65}
+        />
+      </div>
       <nav className="nav-wrapper">
         <div className="nav-content">
           <button

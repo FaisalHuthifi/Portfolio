@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import ParticleRays from "./ParticleRays.jsx";
 import "./Hero.css";
 
 const phrases = [
@@ -14,7 +13,6 @@ const phrases = [
 ];
 
 const STORAGE_KEY = "heroPhraseIndex";
-const MOBILE_QUERY = "(max-width: 768px)";
 const CV_HREF = `${import.meta.env.BASE_URL}Faisal Alhuthifii CV.pdf`;
 
 function pickPhraseIndex() {
@@ -48,7 +46,6 @@ function pickPhraseIndex() {
 export default function Hero({ onViewProjects }: { onViewProjects: () => void }) {
   const [phrase, setPhrase] = useState("");
   const [visible, setVisible] = useState(false);
-  const [particleCount, setParticleCount] = useState(7000);
 
   useEffect(() => {
     const index = pickPhraseIndex();
@@ -57,38 +54,13 @@ export default function Hero({ onViewProjects }: { onViewProjects: () => void })
     return () => window.clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    const media = window.matchMedia(MOBILE_QUERY);
-    const update = () => setParticleCount(media.matches ? 4000 : 7000);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
   return (
-    <>
-      <div className="hero-rays">
-        <ParticleRays
-          color="#94a3b8"
-          particleColor="#94a3b8"
-          angle={0}
-          spread={1}
-          particleCount={particleCount}
-          particleSize={0.82}
-          intensity={1.18}
-          sparkle={1}
-          rippleStrength={1}
-          intro={true}
-        />
-      </div>
+    <div className="hero-stage">
       <section className="hero" id="home">
         <div className={`hero-copy${visible ? " is-visible" : ""}`}>
           <p className="hero-kicker">Jeddah · Information Technology Graduate</p>
           <h1 className="hero-name">Faisal AlHuthifi</h1>
           <p className="hero-role">Cloud Computing</p>
-          <p className="hero-phrase" dir="rtl" lang="ar">
-            {phrase}
-          </p>
           <div className="hero-actions">
             <button type="button" className="hero-button hero-button-primary" onClick={onViewProjects}>
               View Projects
@@ -104,7 +76,14 @@ export default function Hero({ onViewProjects }: { onViewProjects: () => void })
             </a>
           </div>
         </div>
+        <p
+          className={`hero-phrase${visible ? " is-visible" : ""}`}
+          dir="rtl"
+          lang="ar"
+        >
+          {phrase}
+        </p>
       </section>
-    </>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import './Projects.css';
 
 interface Project {
   title: string;
+  summary: string;
   description: string;
   features: string[];
   technologies: string[];
@@ -33,6 +34,7 @@ const projects: Project[] = [
     title: 'Rely',
     subtitle: 'Internal Support Escalation Platform',
     meta: 'SDA Cloud Computing Bootcamp · Team NEX · Cloud & DevOps Engineer',
+    summary: 'Tracks IT support tickets against a 4-hour SLA and escalates the ones that stay open.',
     description:
       'An IT ticketing platform that tracks support requests against a 4-hour SLA and automatically escalates unresolved ones.',
     detailIntro:
@@ -62,6 +64,7 @@ const projects: Project[] = [
     title: 'Loci',
     subtitle: 'Photos with map QR codes',
     videoLabel: 'App demo',
+    summary: 'Captures photos with place, time, and a map QR code that opens the location.',
     description:
       'A cross-platform mobile app that captures photos with GPS, overlays place and time on each shot, and embeds a scannable Google Maps QR code.',
     detailIntro:
@@ -91,6 +94,7 @@ const projects: Project[] = [
   },
   {
     title: 'Oops',
+    summary: 'Fixes text typed on the wrong Arabic or English keyboard.',
     description:
       'A lightweight Windows tray app that fixes text typed with the wrong keyboard layout. Select the mistyped text and press Ctrl+I to convert it between Arabic and English in place.',
     example: [
@@ -114,6 +118,7 @@ const projects: Project[] = [
   },
   {
     title: 'Instant Find Smart Parking System',
+    summary: 'Shows which parking spaces are free using sensors and live indicators.',
     description:
       'Built an Arduino parking project with ultrasonic sensors and real-time availability indicators.',
     features: [
@@ -148,8 +153,7 @@ export function projectAnchorId(slug: string): string | null {
 }
 
 export function isProjectDetailSlug(slug: string): boolean {
-  const project = findProjectBySlug(slug);
-  return Boolean(project?.video || project?.presentation);
+  return Boolean(findProjectBySlug(slug));
 }
 
 function ProjectDetailModal({
@@ -178,7 +182,7 @@ function ProjectDetailModal({
           </button>
 
           <header className="project-modal-header">
-            {project.image && !project.image.endsWith('.svg') && (
+            {project.image && (
               <img className="project-modal-icon" src={project.image} alt="" />
             )}
             <div>
@@ -194,8 +198,29 @@ function ProjectDetailModal({
             </div>
           </header>
 
-          {project.detailIntro && (
-            <p className="project-modal-intro">{project.detailIntro}</p>
+          <p className="project-modal-intro">{project.detailIntro ?? project.description}</p>
+
+          {project.example && (
+            <div className="project-example">
+              <h4>Example</h4>
+              <p className="project-example-note">Select the text, then press Ctrl+I.</p>
+              <div className="project-example-list">
+                {project.example.map((row) => (
+                  <div className="project-example-row" key={row.before}>
+                    <span className="project-example-intent">{row.intent}</span>
+                    <div className="project-example-convert">
+                      <span className="project-example-text" dir="auto">
+                        {row.before}
+                      </span>
+                      <i className="fas fa-arrow-right project-example-arrow" aria-hidden />
+                      <span className="project-example-text" dir="auto">
+                        {row.after}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           <div className="project-modal-features">
@@ -244,7 +269,7 @@ function ProjectDetailModal({
           )}
 
           {project.presentation && (
-            <section className="project-modal-section project-modal-section--last">
+            <section className="project-modal-section">
               <h4>
                 <i className="fas fa-file-pdf" aria-hidden /> Presentation
               </h4>
@@ -257,6 +282,23 @@ function ProjectDetailModal({
                 <i className="fas fa-external-link-alt" aria-hidden /> Open presentation in new tab
               </a>
             </section>
+          )}
+
+          {project.github && (
+            <a
+              className="project-github"
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="fab fa-github" aria-hidden /> View on GitHub
+            </a>
+          )}
+
+          {project.recognition && (
+            <div className="project-recognition">
+              <span className="recognition-badge">🏆 {project.recognition}</span>
+            </div>
           )}
         </div>
       </div>
@@ -282,7 +324,7 @@ const Projects: React.FC<{
       return;
     }
     const project = findProjectBySlug(projectSlug);
-    if (project && (project.video || project.presentation)) setDetailProject(project);
+    if (project) setDetailProject(project);
     else setDetailProject(null);
   }, [projectSlug]);
 
@@ -300,12 +342,12 @@ const Projects: React.FC<{
   }, [detailProject, closeDetail]);
 
   const openDetail = (project: Project) => {
-    if (!(project.video || project.presentation) || !project.slug) return;
+    if (!project.slug) return;
     if (onOpenProject) onOpenProject(project.slug);
     else setDetailProject(project);
   };
 
-  const isClickable = (project: Project) => Boolean(project.video || project.presentation);
+  const isClickable = (project: Project) => Boolean(project.slug);
 
   const modal =
     detailProject &&
@@ -343,85 +385,19 @@ const Projects: React.FC<{
               {project.subtitle && (
                 <p className="project-subtitle">{project.subtitle}</p>
               )}
-              {project.meta && (
-                <p className="project-meta">{project.meta}</p>
-              )}
-              <p className="project-description">{project.description}</p>
-
-              {project.example && (
-                <div className="project-example">
-                  <h4>Example</h4>
-                  <p className="project-example-note">Select the text, then press Ctrl+I.</p>
-                  <div className="project-example-list">
-                    {project.example.map((row) => (
-                      <div className="project-example-row" key={row.before}>
-                        <span className="project-example-intent">{row.intent}</span>
-                        <div className="project-example-convert">
-                          <span className="project-example-text" dir="auto">
-                            {row.before}
-                          </span>
-                          <i className="fas fa-arrow-right project-example-arrow" aria-hidden />
-                          <span className="project-example-text" dir="auto">
-                            {row.after}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {isClickable(project) && (
-                <p className="project-hint">
-                  <i className="fas fa-hand-pointer" aria-hidden /> Click for demo video &amp; presentation
-                </p>
-              )}
-
-              <div className="project-features">
-                <h4>Features</h4>
-                <ul>
-                  {project.features.map((feature, idx) => (
-                    <li key={idx}>{feature}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {project.contributions && (
-                <div className="project-features">
-                  <h4>My contributions</h4>
-                  <ul>
-                    {project.contributions.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              <p className="project-description">{project.summary}</p>
 
               <div className="project-tech">
-                {project.technologies.map((tech, idx) => (
+                {project.technologies.slice(0, 4).map((tech, idx) => (
                   <span key={`${tech}-${idx}`} className="tech-tag">
                     {tech}
                   </span>
                 ))}
               </div>
 
-              {project.github && (
-                <a
-                  className="project-github"
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(event) => event.stopPropagation()}
-                >
-                  <i className="fab fa-github" aria-hidden /> View on GitHub
-                </a>
-              )}
-
-              {project.recognition && (
-                <div className="project-recognition">
-                  <span className="recognition-badge">🏆 {project.recognition}</span>
-                </div>
-              )}
+              <p className="project-hint">
+                <i className="fas fa-hand-pointer" aria-hidden /> Click for full details
+              </p>
             </div>
           ))}
         </div>

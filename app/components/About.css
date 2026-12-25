@@ -1,8 +1,10 @@
 .about-section {
-  padding: 0.5rem 2rem 2rem;
+  padding: 1.5rem 2rem 2rem;
   margin: 0 0 2rem;
-  background: transparent;
-  border-radius: 0;
+  background: var(--panel-background);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
+  border-radius: 30px;
 }
 
 .about-container {
@@ -25,7 +27,7 @@
   transform: translateX(-50%);
   width: 50px;
   height: 3px;
-  background: var(--primary-color);
+  background: var(--accent-color);
 }
 
 .about-content {
@@ -65,7 +67,8 @@
 .stat-item {
   text-align: center;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
+  border: 1px solid rgba(97, 220, 163, 0.14);
   border-radius: 20px;
   transition: transform 0.3s ease;
 }
@@ -98,7 +101,8 @@
 .expertise-item {
   flex: 1;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
+  border: 1px solid rgba(97, 220, 163, 0.14);
   border-radius: 20px;
   transition: transform 0.3s ease;
 }
@@ -133,7 +137,8 @@
   aspect-ratio: 1;
   border-radius: 30px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
+  border: 1px solid rgba(97, 220, 163, 0.14);
 }
 
 .image-container img {
@@ -177,7 +182,8 @@
 .education-container {
   margin: 2.5rem 0 0 0;
   width: 100%;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
+  border: 1px solid rgba(97, 220, 163, 0.14);
   border-radius: 20px;
   padding: 1.5rem 2rem;
   color: #d1d1d1;

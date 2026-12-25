@@ -1,8 +1,9 @@
 .contact-section {
   padding: 2rem;
   margin: 2rem 0;
-  background: rgba(10, 10, 15, 0.72);
+  background: var(--panel-background);
   backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
   border-radius: 30px;
 }
 
@@ -37,9 +38,9 @@
 
 .contact-info {
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(97, 220, 163, 0.14);
 }
 
 .contact-info h3 {
@@ -68,16 +69,16 @@
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
   border-radius: 20px;
   transition: transform 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(97, 220, 163, 0.14);
 }
 
 .info-item:hover {
   transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(7, 9, 12, 0.52);
+  border-color: rgba(97, 220, 163, 0.32);
 }
 
 .info-item i {
@@ -118,28 +119,28 @@
   justify-content: center;
   width: 60px;
   height: 60px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
   border-radius: 50%;
   color: #cec6b3;
   text-decoration: none;
   transition: all 0.3s ease;
   font-size: 1.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(97, 220, 163, 0.14);
 }
 
 .social-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #cec6b3;
+  background: rgba(7, 9, 12, 0.52);
+  color: #61dca3;
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(97, 220, 163, 0.32);
 }
 
 /* Contact actions styles */
 .contact-actions {
   padding: 2rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(7, 9, 12, 0.38);
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(97, 220, 163, 0.14);
 }
 
 .contact-actions h3 {
@@ -164,8 +165,8 @@
 
 .mailto-button {
   padding: 1.5rem 2rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(7, 9, 12, 0.38);
+  border: 1px solid rgba(97, 220, 163, 0.14);
   border-radius: 20px;
   color: #d1d1d1;
   cursor: pointer;
@@ -181,10 +182,10 @@
 }
 
 .mailto-button:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(7, 9, 12, 0.52);
+  border-color: rgba(97, 220, 163, 0.32);
   transform: translateY(-5px);
-  color: #cec6b3;
+  color: #d7efe4;
 }
 
 .mailto-button i {
