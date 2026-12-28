@@ -157,6 +157,44 @@ body {
   color: #cec6b3;
 }
 
+.wrapped-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1rem 0.7rem 0.8rem;
+  border: 1px solid rgba(97, 220, 163, 0.4);
+  border-radius: 18px 18px 6px 18px;
+  background: rgba(7, 9, 12, 0.82);
+  color: #f5f1e6;
+  font-family: "Playfair Display", serif;
+  font-size: 0.95rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.wrapped-fab:hover {
+  background: #61dca3;
+  color: #07110c;
+}
+
+.wrapped-fab-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #61dca3;
+  box-shadow: 0 0 0 6px rgba(97, 220, 163, 0.16);
+}
+
+.wrapped-fab:hover .wrapped-fab-mark {
+  background: #07110c;
+  box-shadow: 0 0 0 6px rgba(7, 17, 12, 0.16);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .nav-wrapper {
@@ -196,6 +234,14 @@ body {
     margin-left: 0;
     margin-right: 0;
     border-radius: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapped-fab {
+    right: 12px;
+    bottom: 12px;
+    font-size: 0.82rem;
   }
 }
 

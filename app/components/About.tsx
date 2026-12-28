@@ -36,10 +36,10 @@ const About: React.FC = () => {
           <div className="about-image">
             <div className="image-container">
               <img
-                src={`${import.meta.env.BASE_URL}Fai.jpg`}
+                src={`${import.meta.env.BASE_URL}about-faisal.png`}
                 alt="Faisal AlHuthifi"
-                width={800}
-                height={1029}
+                width={474}
+                height={590}
               />
             </div>
           </div>

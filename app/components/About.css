@@ -134,7 +134,7 @@
 .image-container {
   width: 100%;
   max-width: 400px;
-  aspect-ratio: 1;
+  aspect-ratio: 474 / 590;
   border-radius: 30px;
   overflow: hidden;
   background: rgba(7, 9, 12, 0.38);
@@ -234,4 +234,4 @@
     margin-bottom: 0.4rem;
     font-size: 0.95rem;
   }
-} 
+}

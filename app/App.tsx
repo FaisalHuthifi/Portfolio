@@ -8,6 +8,7 @@ import Certifications from "./components/Certifications";
 import Projects, { isProjectDetailSlug, projectAnchorId } from "./components/Projects";
 import Contact from "./components/Contact";
 import LetterGlitch from "./components/LetterGlitch.jsx";
+import CareerWrapped from "./wrapped/CareerWrapped";
 import "./app.css";
 
 const SECTIONS = [
@@ -35,6 +36,7 @@ function parseLocation(pathname: string): {
   if (parts.length === 0) return { section: "home", unknown: false };
 
   const [section, projectSlug] = parts;
+  if (section === "wrapped") return { section: "home", unknown: false };
   if (!isSectionId(section)) return { section: "home", unknown: true };
   if (section === "projects" && projectSlug) {
     return { section: "projects", projectSlug: decodeURIComponent(projectSlug), unknown: false };
@@ -93,6 +95,7 @@ export default function App() {
   const firstLoadRef = useRef(true);
 
   const parsed = parseLocation(location.pathname);
+  const isWrapped = location.pathname === "/wrapped" || location.pathname.startsWith("/wrapped/");
   const activeSection = parsed.unknown ? "home" : parsed.section;
 
   const holdSpy = (smooth: boolean) => {
@@ -152,6 +155,7 @@ export default function App() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (suppressRef.current) return;
+        if (location.pathname.startsWith("/wrapped")) return;
         if (pinRef.current !== null && Math.abs(window.scrollY - pinRef.current) < 30) return;
         pinRef.current = null;
 
@@ -189,6 +193,10 @@ export default function App() {
     }
     if (location.pathname !== "/projects") navigate("/projects", { replace: true });
   };
+
+  if (isWrapped) {
+    return <CareerWrapped onExit={() => navigate("/")} />;
+  }
 
   return (
     <div className="app">
@@ -264,6 +272,15 @@ export default function App() {
           Portfolio source on GitHub
         </a>
       </footer>
+
+      <button
+        type="button"
+        className="wrapped-fab"
+        onClick={() => navigate("/wrapped")}
+      >
+        <span className="wrapped-fab-mark" aria-hidden="true"></span>
+        Career Wrapped
+      </button>
     </div>
   );
 }
