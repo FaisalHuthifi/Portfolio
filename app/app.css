@@ -158,22 +158,25 @@ body {
 }
 
 .wrapped-fab {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 120;
+  position: absolute;
+  top: clamp(150px, 19svh, 260px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  min-height: 48px;
-  padding: 0.7rem 1rem 0.7rem 0.8rem;
-  border: 1px solid rgba(97, 220, 163, 0.4);
-  border-radius: 18px 18px 6px 18px;
-  background: rgba(7, 9, 12, 0.82);
+  gap: 0.9rem;
+  min-height: 58px;
+  padding: 0.85rem 1.8rem;
+  border: 1px solid rgba(97, 220, 163, 0.8);
+  border-radius: 999px;
+  background: #10251e;
   color: #f5f1e6;
   font-family: "Playfair Display", serif;
-  font-size: 0.95rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  font-size: 1.2rem;
+  font-weight: 600;
+  box-shadow: 0 6px 32px rgba(97, 220, 163, 0.15);
   cursor: pointer;
 }
 
@@ -239,9 +242,9 @@ body {
 
 @media (max-width: 768px) {
   .wrapped-fab {
-    right: 12px;
-    bottom: 12px;
-    font-size: 0.82rem;
+    top: clamp(144px, 17svh, 160px);
+    min-height: 52px;
+    font-size: 1.05rem;
   }
 }
 

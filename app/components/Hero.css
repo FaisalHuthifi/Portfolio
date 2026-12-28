@@ -120,7 +120,7 @@
     align-content: center;
     gap: 1.6rem;
     width: calc(100% - 24px);
-    padding: 132px 0 36px;
+    padding: clamp(228px, calc(17svh + 84px), 244px) 0 36px;
   }
 
   .hero-copy,
@@ -138,6 +138,10 @@
     padding: 1rem 0.4rem 0;
     font-size: clamp(1.45rem, 6vw, 1.9rem);
   }
+}
+
+@media (min-width: 769px) and (max-height: 700px) {
+  .hero { padding-top: 236px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

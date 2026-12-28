@@ -251,6 +251,10 @@ export default function App() {
         </div>
       </nav>
 
+      <button type="button" className="wrapped-fab" onClick={() => navigate("/wrapped")}>
+        <span className="wrapped-fab-mark" aria-hidden="true"></span>
+        Career Wrapped
+      </button>
       <Hero onViewProjects={() => handleSectionChange("projects")} />
 
       <main className="main-content">
@@ -273,14 +277,6 @@ export default function App() {
         </a>
       </footer>
 
-      <button
-        type="button"
-        className="wrapped-fab"
-        onClick={() => navigate("/wrapped")}
-      >
-        <span className="wrapped-fab-mark" aria-hidden="true"></span>
-        Career Wrapped
-      </button>
     </div>
   );
 }
